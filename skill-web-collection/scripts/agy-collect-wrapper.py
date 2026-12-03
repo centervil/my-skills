@@ -49,18 +49,17 @@ def check_agy_auth():
 
 def run_agy_session(prompt, model, effort, timeout_sec=600):
     """Run a single agy session with print mode and return (status, content/error, usage_dict)."""
-    cmd = [
-        "agy",
-        "--model", model,
-        "--effort", effort,
-        "--output-format", "json",
-        "-p", prompt
-    ]
+    cmd = ["agy", "--model", model]
+    if effort:
+        cmd += ["--effort", effort]
+    cmd += ["--output-format", "json", "-p", prompt]
     try:
         res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_sec)
         if res.returncode != 0:
-            err_type = classify_error(res.stderr + "\n" + res.stdout)
-            return err_type, res.stderr or res.stdout, {}
+            err_text = res.stderr or res.stdout
+            print(f"[agy] session failed with return code {res.returncode}. stderr:\n{err_text[:2000]}", file=sys.stderr)
+            err_type = classify_error(err_text)
+            return err_type, err_text, {}
         
         try:
             data = json.loads(res.stdout)
