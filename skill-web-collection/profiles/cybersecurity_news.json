@@ -16,7 +16,7 @@
   "insufficient_fallback": "reduce",
   "fetchable_min_chars": 600,
   "browser_fallback": false,
-  "model": "gemini-3.8-flash-low",
-  "effort": "low",
+  "model": "gemini-4-hydrogen-low",
+  "effort": "",
   "template_path": "../../../my-docs/templates/cybersecurity_news_template.md"
 }
